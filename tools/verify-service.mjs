@@ -62,6 +62,17 @@ const ctx = strictContext({
           }
         : undefined,
   },
+  modelAllowanceCodex: {
+    async readRateLimits() {
+      return {
+        rateLimits: {
+          limitId: 'codex',
+          primary: { usedPercent: 30, windowDurationMins: 300, resetsAt: 1796495712 },
+          secondary: { usedPercent: 10, windowDurationMins: 10080, resetsAt: 1796909616 },
+        },
+      }
+    },
+  },
   deepseekAccount: {
     async getBalance() {
       return {
